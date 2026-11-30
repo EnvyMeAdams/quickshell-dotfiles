@@ -120,8 +120,14 @@ PanelWindow {
         if (isVideo) { videoBox.keep = false; fadeIn.restart(); }
         else if (kind === "photo") { videoBox.keep = videoBox.opacity > 0; showPhoto(); }
     }
-    onPathChanged: refresh()
-    onKindChanged: refresh()
+    // Path and kind change together when the settings load, and video
+    // support is only known a moment after start. Wait for all of them to
+    // settle, then refresh once: refreshing on the path alone showed a video
+    // as a photo ("Unsupported image format"), and a video found playable
+    // only after the first refresh was never faded in (it played, hidden).
+    onPathChanged: Qt.callLater(refresh)
+    onKindChanged: Qt.callLater(refresh)
+    onIsVideoChanged: Qt.callLater(refresh)
     Component.onCompleted: {
         if (kind === "photo" && path) { back.source = "file://" + path; front.source = back.source; }
         else refresh();
