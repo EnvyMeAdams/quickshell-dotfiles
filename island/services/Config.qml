@@ -179,6 +179,9 @@ Singleton {
             property bool powerMenuHints: true              // keyboard hints + numbers
             property var powerMenuOrder: ["lock", "saver", "sleep", "logout", "reboot", "poweroff"]
             property var powerMenuHidden: []
+            property bool otherOs: true                     // "Reboot to Fedora" under the power menu row
+            property string otherOsMatch: "Fedora|Bazzite"  // boot entry name to look for (grep -E, any case)
+            property string otherOsLabel: ""                // empty = "Reboot to <entry name>"
 
             // Tailscale (only shows if tailscale is installed)
             property bool tsTab: true                // its own tab in the hub

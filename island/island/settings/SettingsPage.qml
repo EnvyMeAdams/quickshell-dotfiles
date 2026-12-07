@@ -390,7 +390,36 @@ Item {
                     }
                 }
             }
+            SLink { icon: "swap_horiz"; label: "Other OS"; hint: Config.s.otherOs ? "Reboot to … pill under the row" : "Off"; tint: Theme.pastels.blue; onClicked: stack.push(otherOsC) }
             SLink { icon: "keyboard"; label: "Keybind"; hint: "Open it without the hub"; tint: Theme.pastels.yellow; onClicked: stack.push(powerKeyC) }
+        }
+    }
+    Component {
+        id: otherOsC
+        SPage {
+            title: "Other OS"
+            SToggle { label: "Reboot to Other OS"; hint: "Pill centred under the power menu row"; key: "otherOs" }
+            SText { label: "Boot Entry"; hint: "Name to look for, e.g. Fedora|Bazzite"; key: "otherOsMatch"; fieldWidth: 240; placeholder: "Fedora" }
+            SText { label: "Button Text"; hint: "Empty = Reboot to <entry>"; key: "otherOsLabel"; fieldWidth: 240; placeholder: "Automatic" }
+            SLink { icon: "help"; label: "Setup"; hint: "One doas rule, then it works"; tint: Theme.pastels.yellow; onClicked: stack.push(otherOsHelpC) }
+        }
+    }
+    Component {
+        id: otherOsHelpC
+        SPage {
+            title: "Other OS Setup"
+            HelpCard {
+                text: "The pill shows up when efibootmgr finds a boot entry matching Boot Entry\n" +
+                      "(run  efibootmgr  to see the names). It boots that OS once; the reboot\n" +
+                      "after goes back to your normal boot order.\n\n" +
+                      "Setting \"boot next\" needs root, so allow just efibootmgr without a password.\n\n" +
+                      "doas (/etc/doas.conf):\n" +
+                      "   permit nopass " + (Config.home.split("/").pop() || "you") + " as root cmd efibootmgr\n\n" +
+                      "sudo (doas visudo / sudo visudo):\n" +
+                      "   " + (Config.home.split("/").pop() || "you") + " ALL=(root) NOPASSWD: /usr/bin/efibootmgr\n\n" +
+                      "Test it:  doas -n efibootmgr  should list entries without asking.\n\n" +
+                      "In the menu: ↓ jumps to the pill, 0 picks it. With Confirm Power on, click twice."
+            }
         }
     }
     Component {
