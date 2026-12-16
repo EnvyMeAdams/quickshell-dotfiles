@@ -170,7 +170,7 @@ tty login.
 | Wallpaper accent | Quickshell with ColorQuantizer |
 | Brightness | brightnessctl (laptop); ddcutil + i2c-dev for desktop monitors (optional) |
 | Night light | hyprsunset (Hyprland) or wlsunset (MangoWM) |
-| Laptop extras | brightnessctl, bluez (battery is read from `/sys`, nothing to install) |
+| Laptop extras | brightnessctl, bluez (battery, keyboard light and performance mode are read from `/sys`, nothing to install) |
 | Tray | Quickshell with SystemTray (hidden if your build lacks it) |
 | Login screen | greetd, python3, polkit (for its power buttons) |
 | Tailscale panel (optional) | tailscale; your user set as operator once: `doas tailscale set --operator=$USER` |
@@ -178,6 +178,27 @@ tty login.
 
 Screenshot and Night Light pick the right tool for your compositor. Leave
 them empty in Settings → Commands for automatic, or type your own command.
+
+## On a laptop
+
+Nothing to set up: each of these shows only when the laptop has it.
+
+- **Battery** in the pill, a charging card when the charger goes in, and a
+  low-battery sound.
+- **Keyboard light keys** (Asus Fn+F2/F3, ThinkPad Fn+Space, …) show the new
+  level in the pill. The kernel changes the light; the island only reads it.
+- **Performance mode key** (Asus Fn+F5: Silent, Balanced, Performance) shows
+  the new mode in the pill, read from the ACPI platform profile.
+- **Video wallpapers pause on battery** and keep their still frame until you
+  plug in, so a looping video doesn't keep the graphics card busy. Settings ›
+  Wallpaper turns this off.
+- **Screen brightness keys:** Hyprland doesn't act on them by itself, so bind
+  them to the island (the pill shows the change either way):
+
+  ```lua
+  hl.bind("XF86MonBrightnessUp",   island("brightnessUp"),   { repeating = true, locked = true })
+  hl.bind("XF86MonBrightnessDown", island("brightnessDown"), { repeating = true, locked = true })
+  ```
 
 ## Optional integrations
 
