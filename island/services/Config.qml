@@ -213,6 +213,9 @@ Singleton {
             property bool nightLight: false
             property int nightTemp: 3500             // Kelvin: 1500 very red … 6000 barely warm
             property bool osdBrightness: true
+            property bool osdKbdLight: true          // keyboard light keys (laptops)
+            property bool osdProfile: true           // performance mode key, e.g. Asus Fn+F5
+            property bool videoPauseOnBattery: true  // video wallpaper stops on battery (laptops)
             property bool ddcBrightness: true        // desktop monitors via ddcutil
         }
     }

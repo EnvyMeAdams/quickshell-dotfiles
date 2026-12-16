@@ -668,6 +668,7 @@ Item {
                 key: "transition"
                 options: [{ v: "grow", l: "Grow" }, { v: "fade", l: "Fade" }, { v: "wipe", l: "Wipe" }, { v: "none", l: "None" }]
             }
+            SToggle { visible: Battery.present; label: "Pause Videos on Battery"; hint: "Keeps the still frame until you plug in"; key: "videoPauseOnBattery" }
         }
     }
     Component {
@@ -767,6 +768,13 @@ Item {
                 PText { width: 52; horizontalAlignment: Text.AlignRight; anchors.verticalCenter: parent.verticalCenter; text: Config.s.nightTemp + "K"; font.bold: true; font.pixelSize: 12 }
             }
             SToggle { label: "Brightness Popup"; hint: "Show changes in the pill"; key: "osdBrightness" }
+            SToggle { visible: Laptop.kbdFound; label: "Keyboard Light Popup"; hint: "Show the keyboard light keys in the pill"; key: "osdKbdLight" }
+            SToggle {
+                visible: Laptop.profileFound
+                label: "Performance Mode Popup"
+                hint: Laptop.profile ? "Now: " + Laptop.profileName : "When the mode key changes it"
+                key: "osdProfile"
+            }
             SToggle { label: "Desktop Monitors"; hint: "Uses ddcutil (restart to apply)"; key: "ddcBrightness" }
         }
     }
