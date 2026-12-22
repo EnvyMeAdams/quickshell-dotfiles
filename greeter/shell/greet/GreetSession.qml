@@ -18,6 +18,7 @@ Scope {
     property bool leaving: false        // login animation running
     property bool open: false           // greetd session started
     property bool answered: false       // password already sent for this attempt
+    property double failedAt: 0         // when greetd last said "wrong password"
 
     // ── sessions from /usr/share/wayland-sessions ──
     property var sessions: []           // [{ name, exec }]
@@ -104,11 +105,21 @@ Scope {
                 root.message = message.trim();
             }
         }
-        function onAuthFailure(message) { root.reset("wrong"); }
+        function onAuthFailure(message) {
+            root.failedAt = Date.now();
+            root.reset("wrong");
+        }
         function onError(error) {
             console.warn("greeter: greetd error:", error);
+            // After a wrong password, Quickshell cancels the attempt, and greetd
+            // answers that cancel with "unable to send message: Connection
+            // refused": its password-checking helper has already exited. That's
+            // greetd replying, so greetd is fine: keep "wrong password" on
+            // screen and let you type it again (this used to reload the screen).
+            if (Date.now() - root.failedAt < 3000) return;
             // greetd itself is gone (it restarted or crashed): this login screen can
-            // never sign anyone in again, so close it and let greetd start a fresh one
+            // never sign anyone in again, so close it and let greetd start a fresh one.
+            // (Errors greetd sends back as answers don't mean that; see above.)
             if (/refused|os error (111|2|32|104)|broken pipe|no such file|reset by peer/i.test(error)) {
                 root.reset("error", "Login service restarted, reloading…");
                 reload.restart();
