@@ -29,7 +29,8 @@ PanelWindow {
         : Island.mode === "launcher" ? WlrKeyboardFocus.Exclusive
         : WlrKeyboardFocus.OnDemand
 
-    mask: Region { item: win.open ? catcher : pill }
+    // With Binky, the island takes no clicks while it's out of sight.
+    mask: Region { item: win.open ? catcher : Island.hidden ? null : pill }
 
     Shortcut {
         sequences: ["Escape"]
@@ -46,7 +47,7 @@ PanelWindow {
     }
 
     // little drop-in when the island moves to this display
-    onFocusedScreenChanged: if (focusedScreen && Config.s.springy) arrive.restart()
+    onFocusedScreenChanged: if (focusedScreen && Config.s.springy && !Island.hidden) arrive.restart()
     ParallelAnimation {
         id: arrive
         NumberAnimation { target: pill; property: "scale"; from: 0.6; to: 1; duration: Theme.dur(320); easing.type: Easing.OutBack }
@@ -60,5 +61,7 @@ PanelWindow {
         focusedScreen: win.focusedScreen
         anchors.horizontalCenter: parent.horizontalCenter
         y: Config.s.topGap
+        opacity: Island.hidden ? 0 : 1
+        Behavior on opacity { NumberAnimation { duration: Theme.dur(160) } }
     }
 }

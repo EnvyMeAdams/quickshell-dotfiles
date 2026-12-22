@@ -89,7 +89,11 @@ ShellRoot {
     // Bind keys with:  quickshell ipc call island <name>
     IpcHandler {
         target: "island"
-        function launcher(): void { Island.toggle("launcher"); }
+        function launcher(): void {
+            // Living with Binky: its launcher, from the same key.
+            if (Island.withBinky) Quickshell.execDetached(["binky", "launcher"]);
+            else Island.toggle("launcher");
+        }
         function hub(): void { Island.toggleHub("home"); }
         function now(): void { Island.toggleHub("home"); }
         function sound(): void { Island.toggleHub("sound"); }

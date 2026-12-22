@@ -19,7 +19,8 @@ PanelWindow {
     implicitHeight: 1
     color: "transparent"
     exclusionMode: ExclusionMode.Normal
-    exclusiveZone: (Config.s.reserveAll || active)
+    // With Binky, Binky keeps the windows below its own pill.
+    exclusiveZone: Island.withBinky ? 0 : (Config.s.reserveAll || active)
         ? Config.s.topGap + Theme.sizes.idle.height + Theme.shadow + Config.s.windowGap : 0
     WlrLayershell.namespace: "island-reserve"
     WlrLayershell.layer: WlrLayer.Bottom
