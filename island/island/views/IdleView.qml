@@ -100,6 +100,12 @@ Item {
         spacing: 6
 
         PIcon {
+            visible: Compositor.appMode
+            name: "keyboard_off"
+            size: 16
+            anchors.verticalCenter: parent.verticalCenter
+        }
+        PIcon {
             visible: Awake.keepAwake
             name: "coffee"
             size: 15

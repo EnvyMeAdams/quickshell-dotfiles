@@ -26,6 +26,14 @@ Scope {
         return r;
     }
 
+    // "app-mode" while the key that turns Hyprland's shortcuts off is on
+    // (a submap, README > App mode), "" the rest of the time
+    property string submap: ""
+    Connections {
+        target: Hyprland
+        function onRawEvent(event) { if (event.name === "submap") root.submap = event.data; }
+    }
+
     // Same actions as Hyprland global shortcuts:  island:launcher, island:lock, ...
     GlobalShortcut { appid: "island"; name: "launcher"; onPressed: Island.toggle("launcher") }
     GlobalShortcut { appid: "island"; name: "sound"; onPressed: Island.toggleHub("sound") }

@@ -94,6 +94,22 @@ hl.bind("SUPER + L",   island("lock"))
 hl.bind("SUPER + Escape", island("power"))   -- power menu
 ```
 
+**App mode** (Hyprland): one key turns all of Hyprland's shortcuts off, so
+every key goes to the app you're in (Blender, a game, a virtual machine), and
+the same key turns them back on. The island shows a card when it changes and
+keeps a small icon in the pill while it's on. `code:201` with Super and Shift
+is the Copilot button; any key works. Put this after your other binds:
+
+```lua
+hl.define_submap("app-mode", function()
+    hl.bind("CTRL + ALT + Escape", hl.dsp.submap("reset"))   -- a second way out
+end)
+hl.bind("SUPER + SHIFT + code:201", function()
+    local on = hl.get_current_submap() ~= "app-mode"
+    hl.dispatch(hl.dsp.submap(on and "app-mode" or "reset"))
+end, { submap_universal = true })
+```
+
 MangoWM (`~/.config/mango/config.conf`):
 
 ```
