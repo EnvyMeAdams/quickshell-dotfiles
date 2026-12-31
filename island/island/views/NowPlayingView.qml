@@ -114,6 +114,12 @@ Item {
         anchors.rightMargin: 12
         anchors.verticalCenter: parent.verticalCenter
         spacing: 8
+        PIcon {
+            visible: Compositor.appMode
+            name: "keyboard_off"
+            size: 16
+            anchors.verticalCenter: parent.verticalCenter
+        }
         PillBattery { anchors.verticalCenter: parent.verticalCenter }
         PText {
             id: clock

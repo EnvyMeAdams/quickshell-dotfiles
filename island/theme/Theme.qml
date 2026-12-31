@@ -137,10 +137,11 @@ Singleton {
     // so nothing reflows or jumps while the pill morphs
     readonly property bool battery: { try { return Battery.shown === true; } catch (e) { return false; } }
     readonly property int batteryW: battery ? 58 : 0
-    // room for the exit-node flag, only while it shows
+    // room for the exit-node flag and the app mode icon, only while they show
     readonly property int extraW: {
         try {
-            return Config.s.tsPillFlag && Tailscale.up && Tailscale.exitNode ? 22 : 0;
+            return (Config.s.tsPillFlag && Tailscale.up && Tailscale.exitNode ? 22 : 0)
+                 + (Compositor.appMode ? 22 : 0);
         } catch (e) { return 0; }
     }
     readonly property var sizes: ({

@@ -37,6 +37,13 @@ Singleton {
     // the ones that exist / have windows on a display, sorted
     function workspaces(screen) { return backend?.occupied?.[screen] ?? []; }
 
+    // App mode: the compositor's shortcuts are off, every key goes to the app.
+    // Hyprland only for now (README > App mode).
+    readonly property bool appMode: backend?.submap === "app-mode"
+    onAppModeChanged: Island.showActivity(appMode
+        ? { icon: "keyboard_off", tint: "lilac", title: "App Mode", sub: "Shortcuts are off" }
+        : { icon: "keyboard", tint: "lilac", title: "App Mode Off", sub: "Shortcuts are back" }, 2000)
+
     // the focused window is fullscreen
     readonly property bool fullscreen: ToplevelManager.toplevels.values.some(t => t.activated && t.fullscreen)
 
