@@ -6,9 +6,11 @@ import qs.services
 import qs.theme
 
 // Wallpaper layer for one display. Photos change with a Grow / Fade / Wipe
-// reveal; videos play muted and pause while the lock or screensaver is up.
+// reveal; videos play muted and pause while the lock or screensaver is up,
+// and on a laptop running on battery.
 PanelWindow {
     id: win
+    readonly property bool batterySaving: { try { return Config.s.videoPauseOnBattery && Battery.present && !Battery.pluggedIn; } catch (e) { return false; } }
 
     required property ShellScreen modelData
     screen: modelData
@@ -107,7 +109,8 @@ PanelWindow {
             source: Qt.resolvedUrl("../media/VideoBg.qml")
         }
         Binding { target: video.item; property: "source"; value: "file://" + win.path; when: video.status === Loader.Ready && win.isVideo }
-        Binding { target: video.item; property: "playing"; value: !LockState.locked && !LockState.saver; when: video.status === Loader.Ready }
+        // also still on battery (Settings › Wallpaper): a looping video keeps the GPU awake
+        Binding { target: video.item; property: "playing"; value: !LockState.locked && !LockState.saver && !win.batterySaving; when: video.status === Loader.Ready }
 
         NumberAnimation { id: fadeIn; target: videoBox; property: "opacity"; from: 0; to: 1; duration: Theme.dur(700); easing.type: Easing.OutCubic }
 

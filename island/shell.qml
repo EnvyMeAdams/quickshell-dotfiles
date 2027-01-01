@@ -11,7 +11,7 @@ ShellRoot {
     id: root
 
     // make sure background services start even before anything is shown
-    readonly property var keepAlive: [Compositor, Notifs, Media, Audio, Privacy, Network, Wallpaper, Recorder, AutoColor, Awake, Battery, Brightness, ControlActions, NightLight, FingerprintWatch, Tailscale, Spotify]
+    readonly property var keepAlive: [Compositor, Notifs, Media, Audio, Privacy, Network, Wallpaper, Recorder, AutoColor, Awake, Battery, Brightness, ControlActions, NightLight, FingerprintWatch, Tailscale, Spotify, Laptop]
 
     Variants {
         model: Quickshell.screens
@@ -74,6 +74,7 @@ ShellRoot {
             try { Sounds.qtOk; } catch (e) { missing.push("Sounds"); }
             try { FingerprintWatch.state; } catch (e) { missing.push("Fingerprint Popup"); }
             try { Battery.present; } catch (e) { missing.push("Battery"); }
+            try { Laptop.kbdFound; } catch (e) { missing.push("Laptop Keys"); }
             try { Awake.saverBlocked; } catch (e) { missing.push("Keep Awake"); }
             try { Recorder.recording; } catch (e) { missing.push("Recording"); }
             try { Tailscale.installed; } catch (e) { missing.push("Tailscale"); }
