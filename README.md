@@ -192,6 +192,10 @@ tty login.
 | Tailscale panel (optional) | tailscale; your user set as operator once: `doas tailscale set --operator=$USER` |
 | Spotify extras (optional) | Spicetify + `extras/spicetify/island-bridge.js`, Qt WebSockets (`dev-qt/qtwebsockets`) |
 
+On a laptop with an Intel or AMD card and an NVIDIA one, the island leaves the
+NVIDIA card asleep. Videos play on the other card, which needs its VA-API driver
+(`media-libs/libva-intel-media-driver` for Intel).
+
 Screenshot and Night Light pick the right tool for your compositor. Leave
 them empty in Settings → Commands for automatic, or type your own command.
 

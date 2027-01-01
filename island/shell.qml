@@ -1,3 +1,11 @@
+// Laptops with a second, NVIDIA card: Qt's sound and video player checks every
+// video chip when it starts. That check opened CUDA and kept the card awake,
+// even with no video playing. So it only tries these two, Intel's and AMD's way
+// (vaapi) first, and never looks for a chip to record with: the island doesn't.
+// Programs started from the island don't get these settings.
+//@ pragma Env QT_FFMPEG_DECODING_HW_DEVICE_TYPES = vaapi,cuda
+//@ pragma Env QT_FFMPEG_ENCODING_HW_DEVICE_TYPES = ,
+
 import QtQuick
 import Quickshell
 import Quickshell.Io
